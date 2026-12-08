@@ -58,6 +58,11 @@
     <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Добавить</a>
 </div>
 
+<div class="audit-legend small mb-2">
+    <span><i class="dot ok"></i>входил за последние 30 дней</span>
+    <span><i class="dot fail"></i>заблокирован</span>
+    <span><i class="dot idle"></i>не входил больше 30 дней или ни разу</span>
+</div>
 <ul class="nav nav-tabs">
     <li class="nav-item"><a class="nav-link @(tab == "active" ? "active" : "")" href="@ListUrl.With(Context.Request, ("deleted", null), ("blocked", null), ("page", null))">Все</a></li>
     <li class="nav-item"><a class="nav-link @(tab == "blocked" ? "active" : "")" href="@ListUrl.With(Context.Request, ("deleted", null), ("blocked", "true"), ("page", null))"><i class="bi bi-lock"></i> Заблокированные</a></li>
@@ -82,7 +87,8 @@
         <tbody>
         @foreach (var x in Model.Items)
         {
-            <tr class="@(x.IsBlocked ? "table-warning" : "")">
+            var kind = x.IsBlocked ? "fail" : x.LastLoginAt >= DateTime.UtcNow.AddDays(-30) ? "ok" : "idle";
+            <tr class="audit-@kind">
                 <td><input type="checkbox" class="form-check-input" name="ids" value="@x.UserId" form="bulk" /></td>
                 <td>
                     @x.Email

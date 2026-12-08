@@ -483,13 +483,29 @@ pre.audit {
     border-radius: 4px;
 }
 
-tr.row-security > td {
-    background: rgba(179, 38, 30, .07);
-}
+/* подсветка журнала аудита и списка пользователей: зелёный — выполнено, красный — отказ,
+   жёлтый — требует внимания, серый — давно не входил. Полоса слева видна и при печати в ч/б */
+tr.audit-ok > td { background: rgba(46, 125, 79, .09); }
+tr.audit-fail > td { background: rgba(179, 38, 30, .16); }
+tr.audit-warn > td { background: rgba(242, 183, 5, .22); }
+tr.audit-idle > td { background: rgba(91, 101, 107, .07); }
+tr.audit-ok > td:first-child { box-shadow: inset 4px 0 0 #2E7D4F, inset 0 0 0 9999px var(--bs-table-bg-state, var(--bs-table-bg-type, var(--bs-table-accent-bg))); }
+tr.audit-fail > td:first-child { box-shadow: inset 4px 0 0 #B3261E, inset 0 0 0 9999px var(--bs-table-bg-state, var(--bs-table-bg-type, var(--bs-table-accent-bg))); }
+tr.audit-warn > td:first-child { box-shadow: inset 4px 0 0 #D9A404, inset 0 0 0 9999px var(--bs-table-bg-state, var(--bs-table-bg-type, var(--bs-table-accent-bg))); }
+tr.audit-idle > td:first-child { box-shadow: inset 4px 0 0 #9AA3A8, inset 0 0 0 9999px var(--bs-table-bg-state, var(--bs-table-bg-type, var(--bs-table-accent-bg))); }
+tr.audit-fail > td { color: var(--ef-text); }
 
-[data-bs-theme=dark] tr.row-security > td {
-    background: rgba(240, 138, 128, .08);
-}
+[data-bs-theme=dark] tr.audit-ok > td { background: rgba(110, 200, 140, .10); }
+[data-bs-theme=dark] tr.audit-fail > td { background: rgba(240, 138, 128, .18); }
+[data-bs-theme=dark] tr.audit-warn > td { background: rgba(242, 183, 5, .16); }
+[data-bs-theme=dark] tr.audit-idle > td { background: rgba(200, 200, 200, .05); }
+
+.audit-legend { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; color: var(--ef-muted); }
+.audit-legend .dot { display: inline-block; width: .8rem; height: .8rem; border-radius: 2px; margin-right: .4rem; vertical-align: -1px; }
+.audit-legend .dot.ok { background: #2E7D4F; }
+.audit-legend .dot.fail { background: #B3261E; }
+.audit-legend .dot.warn { background: #D9A404; }
+.audit-legend .dot.idle { background: #9AA3A8; }
 
 .pagination {
     --bs-pagination-bg: var(--ef-surface);

@@ -132,6 +132,24 @@ public static class Labels
     public static readonly HashSet<string> SecurityActions =
         ["LOGIN_FAILED", "LOGIN_BLOCKED", "UNAUTHORIZED", "ACCESS_DENIED", "NOT_FOUND", "BLOCK"];
 
+    // подсветка записи журнала: ok — действие выполнено, fail — отказ (неудачный вход, нет прав, запрос без входа),
+    // warn — требует внимания администратора (блокировка, удаление, обращение к несуществующему адресу)
+    public static string AuditKind(string? action) => action switch
+    {
+        null => "",
+        "LOGIN_FAILED" or "LOGIN_BLOCKED" or "UNAUTHORIZED" or "ACCESS_DENIED" => "fail",
+        "NOT_FOUND" or "BLOCK" or "UNBLOCK" or "DELETE" => "warn",
+        _ => "ok",
+    };
+
+    public static string AuditBadge(string? action) => AuditKind(action) switch
+    {
+        "fail" => "bg-danger-subtle text-danger-emphasis border border-danger-subtle",
+        "warn" => "bg-warning-subtle text-warning-emphasis border border-warning-subtle",
+        "ok" => "bg-success-subtle text-success-emphasis border border-success-subtle",
+        _ => "bg-secondary-subtle text-secondary-emphasis border border-secondary-subtle",
+    };
+
     public static string Of(Dictionary<string, string> dict, string? code) =>
         code != null && dict.TryGetValue(code, out var label) ? label : code ?? "–";
 }

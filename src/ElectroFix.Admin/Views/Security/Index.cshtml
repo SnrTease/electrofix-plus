@@ -54,9 +54,9 @@
         <tbody>
         @foreach (var e in events.Items)
         {
-            <tr>
+            <tr class="audit-@Labels.AuditKind(e.Action)">
                 <td class="text-nowrap">@HtmlHelpers.Time(e.CreatedAt)</td>
-                <td><span class="badge bg-danger-subtle text-danger-emphasis">@Labels.Of(Labels.AuditActions, e.Action)</span></td>
+                <td><span class="badge @Labels.AuditBadge(e.Action)">@Labels.Of(Labels.AuditActions, e.Action)</span></td>
                 <td>@(e.UserEmail ?? "—")</td>
                 <td class="small text-muted text-break">@e.AfterData</td>
                 <td>@e.IpAddress</td>
